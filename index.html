@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Oak</title>
+<meta name="claude:search" content="A draft website for Lantern Oak, a studio making short animated Bible stories in a warm 2D cel look for families and churches. Visitors search and filter a free library of story videos such as Zacchaeus and download them, then read the church offer with packages and prices, see how ordering works and find how to get in touch. It looks like an illustrated night poster with a glowing lantern on an oak branch over parchment-coloured sections.">
+<meta name="description" content="Animated Bible stories, true to the Word, ready for your Sunday screen.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:title" content="Lantern Oak">
+<meta property="og:description" content="Animated Bible stories, true to the Word, ready for your Sunday screen.">
+<!-- Once the domain is live, change this to the full address, e.g. https://yourdomain.com/images/og-preview.jpg -->
+<meta property="og:image" content="images/og-preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--night:#1B2340;--night2:#141a31;--amber:#E8A33D;--amber2:#f6c46f;--oak:#3B2516;--parch:#F3E6CC;
+--bg:light-dark(#F3E6CC,#171d35);--card:light-dark(#fbf4e4,#202848);--ink:light-dark(#2a1b10,#f1e6cf);--soft:light-dark(#5b4634,#c9bda5);--line:light-dark(#dcc9a4,#323b62);--accent:light-dark(#a9601a,#E8A33D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:23px}
+p{margin:0 0 1em}a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(20,26,49,.92);backdrop-filter:blur(6px);color:var(--parch)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 22px Alegreya,serif;color:var(--parch);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--parch);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--amber2)}
+.hero{position:relative;background:#e9b06a url(images/hero.jpg) 70% center/cover no-repeat;color:#2a1b10;min-height:min(80vh,720px);display:grid;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,236,205,.62),rgba(255,236,205,.25) 45%,rgba(255,236,205,0) 62%)}
+.hero .wrap{position:relative;width:100%;padding-block:64px}
+.hero .copy{max-width:560px}
+.hero h1{font-size:clamp(40px,6.2vw,72px);color:#2a1b10}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#3b2516;max-width:30em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--amber);font-size:16px}
+.btn.solid{background:var(--amber);color:#24170c}.btn.ghost{color:var(--parch)}
+.hero .btn.solid{background:#3B2516;border-color:#3B2516;color:#F3E6CC}.hero .btn.ghost{color:#3B2516;border-color:#3B2516;background:rgba(255,240,215,.5)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--amber2);outline-offset:3px}
+@media(max-width:760px){.hero{min-height:0;background-position:62% bottom;align-items:start}.hero::before{background:linear-gradient(180deg,rgba(255,236,205,.8),rgba(255,236,205,.35) 55%,rgba(255,236,205,0) 75%)}.hero .wrap{padding-block:36px 300px}}
+.sunday{background:var(--card)}
+.sun{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.sun img{width:100%;height:auto;border-radius:16px;display:block}
+.sun p{color:var(--soft)}
+@media(max-width:820px){.sun{grid-template-columns:minmax(0,1fr)}}
+.verse{background:var(--oak);color:var(--parch);text-align:center;padding:22px 16px;font:italic 500 clamp(18px,2.2vw,22px) Alegreya,serif}
+.verse span{display:block;font:600 14px "Nunito Sans",sans-serif;font-style:normal;color:var(--amber2);margin-top:6px}
+section{padding:72px 0}
+.intro{max-width:44em;color:var(--soft);font-size:18px}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:900px;gap:18px;margin-top:28px}
+.reel{margin:0}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2b345c,#1B2340);border:1px solid var(--line)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+.frame.ready video{display:block}.frame.ready .ph{display:none}
+.frame:not(.ready){opacity:.7}
+.ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:14px;color:#cfc3a9;font-size:13px;gap:8px}
+.ph svg{margin:0 auto}
+.dl{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;font-size:15px}
+.dl[hidden]{display:none}
+.reel figcaption{margin-top:10px;font-weight:700}.reel figcaption small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:28px}
+.pillars div{border-top:3px solid var(--amber);padding-top:16px}
+.pillars p{color:var(--soft)}
+.church{background:var(--night);color:var(--parch)}
+.church .intro{color:#d9cdb3}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.tier{background:#232c52;border:1px solid #3a4475;border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.tier.feature{border:2px solid var(--amber);background:#2a2f55}
+.tier .price{font:800 34px Alegreya,serif;color:var(--amber2);margin:2px 0 8px}
+.tier .price small{font:600 15px "Nunito Sans",sans-serif;color:#cfc3a9}
+.tier p{color:#d9cdb3;font-size:16px;margin-bottom:8px}
+.tier .meta{margin-top:auto;font-size:14px;color:#b9ad95;padding-top:10px;border-top:1px solid #3a4475}
+.church .note{color:#b9ad95}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;margin:36px 0 0;padding:0;list-style:none}
+.gets li{padding-left:28px;position:relative;color:#e7dcc4}
+.gets li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:28px;counter-reset:s;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#24170c;font:800 18px Alegreya,serif;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}.steps span{color:var(--soft);font-size:16px}
+.faq{max-width:52em;margin-top:24px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq p{color:var(--soft)}
+.contact{background:linear-gradient(180deg,var(--oak),#2a1a0f);color:var(--parch);text-align:center}
+.contact .intro{color:#e3d4b6;margin:0 auto}
+.contact .btns{justify-content:center;margin-bottom:12px}
+.contact .addr{font-weight:700;color:var(--amber2)}
+footer{background:var(--night2);color:#b9ad95;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.lib-tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 10px}
+.lib-tools input,.lib-tools select{font:16px "Nunito Sans",sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.lib-tools select[hidden]{display:none}
+.lib-tools input:focus-visible,.lib-tools select:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+@media(max-width:760px){.lib-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lib-tools input{grid-column:1/-1}}
+.count{font-size:15px;color:var(--soft);margin:0 0 14px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cover{position:relative;aspect-ratio:9/16;background:linear-gradient(160deg,#2b345c,#1B2340);border:0;padding:0;margin:0;cursor:pointer;display:block;width:100%}
+.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(20,26,49,.65);display:grid;place-items:center}
+.cover.soon{cursor:default;display:grid;place-content:center;color:#cfc3a9;font-size:14px;text-align:center;gap:8px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:21px;margin:0}
+.card .ref{font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.dls a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--amber);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.dls a.main{background:var(--amber);color:#24170c}
+.soontag{font-weight:700;color:var(--accent);font-size:14px;margin-top:auto}
+.band{background:var(--oak);color:var(--parch)}
+.band .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:34px}
+.band h3{margin:0 0 4px;color:var(--parch)}.band p{margin:0;color:#e3d4b6}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,12,24,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal form{background:var(--card);color:var(--ink);border-radius:18px;padding:26px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal h3{margin-bottom:6px}.modal p{color:var(--soft);font-size:16px}
+.modal input{font:16px "Nunito Sans",sans-serif;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.modal button{font:700 16px "Nunito Sans",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--amber);background:var(--amber);color:#24170c;cursor:pointer}
+.modal button.plain{background:transparent;color:var(--ink)}
+.modal .err{color:#b3261e;font-size:15px;min-height:1.4em;margin:0}
+.modal small{display:block;color:var(--soft);margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.leadin{font:italic 600 clamp(20px,2.4vw,24px) Alegreya,serif;color:var(--amber2);margin:0 0 6px}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Lantern Oak home">
+   <img src="images/logo-96.png" width="36" height="36" alt="" style="border-radius:8px">
+   Lantern Oak
+  </a>
+  <div class="links">
+   <a href="#library">Free library</a><a href="#churches">For churches</a><a href="#how">How it works</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <!-- HERO IMAGE: images/hero.jpg (swap the file to change it) -->
+ <div class="wrap">
+  <div class="copy">
+   <h1>Where the lost are found.</h1>
+   <p class="lead">Short animated Bible stories, true to the Word and told in King James words, ready for your family and your Sunday screen.</p>
+   <div class="btns">
+    <a class="btn solid" href="#library">Browse the free library</a>
+    <a class="btn ghost" href="#churches">For churches</a>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="verse">"Thy word is a lamp unto my feet, and a light unto my path."<span>Psalm 119:105, King James Version</span></div>
+
+<main>
+<section id="library">
+ <div class="wrap">
+  <h2>The free library</h2>
+  <p class="intro">Every story is free to watch, download and play in your church, your classroom or your home. Each runs about 45 seconds, opens on one unforgettable image and closes on what the people in it learned. Watch anything; downloads ask only for an email.</p>
+  <div class="lib-tools">
+   <input id="q" type="search" placeholder="Search a story, book or theme" aria-label="Search the library">
+   <select id="ft" aria-label="Testament"><option value="">Both testaments</option><option>Old</option><option>New</option></select>
+   <select id="fth" aria-label="Theme"><option value="">All themes</option></select>
+   <select id="fs" aria-label="Style" hidden><option value="">All styles</option></select>
+   <select id="fu" aria-label="Use"><option value="">Any use</option><option>Sermon opener</option><option>Illustration</option><option>Kids' church</option></select>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="lib" id="lib"></div>
+  <p class="note">Free downloads come in standard quality with a small Lantern Oak mark in the corner. Widescreen is for church screens; vertical is for phones and social posts. Clean, upscaled HD copies are part of the church packages below.</p>
+ </div>
+</section>
+
+<div class="band">
+ <div class="wrap">
+  <div><h3>New stories every week</h3><p>Follow along to hear when the next one is ready.</p></div>
+  <!-- SIGN-UP: later, swap this button for a free email form (Google Form or MailerLite). Nothing collects emails yet. -->
+  <a class="btn solid" href="https://www.instagram.com/lantern.oak.stories/">Follow on Instagram</a>
+ </div>
+</div>
+
+<section id="why" style="padding-top:0">
+ <div class="wrap">
+  <div class="pillars">
+   <div><h3>True to the Word</h3><p>Every story follows the passage as written, narrated in King James words, with nothing added for drama.</p></div>
+   <div><h3>Made for your screen</h3><p>Widescreen for the sanctuary and the kids room, vertical for your church's own posts, with or without subtitles.</p></div>
+   <div><h3>Ready in a minute</h3><p>Play one before the sermon or at the start of a lesson. It sets the scene so you can teach.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sunday" id="sunday">
+ <div class="wrap sun">
+  <img src="images/sunday-aisle.jpg" width="1400" height="788" loading="lazy" alt="Illustration of a congregation in wooden pews watching an animated oak tree on the church screen">
+  <div>
+   <h2>Made for Sunday's big screen</h2>
+   <p>Every story comes in widescreen for the sanctuary and vertical for your church's own posts. Play one to open the sermon, to light up a point halfway through, or to start kids' church.</p>
+   <p class="note">Illustration.</p>
+  </div>
+ </div>
+</section>
+
+<section class="church" id="churches">
+ <div class="wrap">
+  <p class="leadin">Need something made for your sermon?</p>
+  <h2>For churches</h2>
+  <p class="intro">Short clips made for three moments: opening the sermon, illustrating a point halfway through, or starting kids' church. Use a story this Sunday, set up a whole sermon series, or ask for a passage nobody has animated yet.</p>
+  <div class="tiers" id="tiers"></div>
+  <p class="note">Draft prices for review.</p>
+  <ul class="gets">
+   <li>Upscaled HD video in widescreen and vertical</li>
+   <li>A version with subtitles and a clean one</li>
+   <li>Your series title on the end card (custom work)</li>
+   <li>Use in services, groups, kids ministry and your own channels</li>
+  </ul>
+ </div>
+</section>
+
+<section id="how">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+   <li><b>Tell us the passage</b><span>Write in with the story, your service date and who it's for.</span></li>
+   <li><b>Get a quote</b><span>Library stories go out the same day. Custom stories get a date and a price.</span></li>
+   <li><b>Watch the draft</b><span>One round of changes is included on custom work.</span></li>
+   <li><b>Play it on Sunday</b><span>Download the files and use them across your church.</span></li>
+  </ol>
+  <div class="faq">
+   <details><summary>How are the stories made?</summary><p>Each one is written from scripture, directed by a filmmaker and animated with AI tools, then checked shot by shot against the passage.</p></details>
+   <details><summary>Which Bible translation do you use?</summary><p>Narration and spoken lines use the King James Version. Captions on the website are in plain modern English.</p></details>
+   <details><summary>Where can we show the videos?</summary><p>In services, small groups, kids ministry, on your church website and on your church's own social accounts. Resale, TV broadcast and paid streaming are not included.</p></details>
+   <details><summary>Can we ask for a story that isn't in the library?</summary><p>Yes. Custom stories cover any passage, and a series pack keeps one look across four weeks.</p></details>
+   <details><summary>How long are the stories?</summary><p>About 45 seconds each, short enough to open a sermon or a lesson without taking it over.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Tell us what you're preaching</h2>
+  <p class="intro">Send your church's name, the passage and your service date. We'll point you to a library story or quote a new one.</p>
+  <div class="btns" id="contactBtns"></div>
+  <p id="contactLine"></p>
+ </div>
+</section>
+</main>
+
+<div class="modal" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+ <form id="gateForm" novalidate>
+  <h3 id="gateTitle">Your free download</h3>
+  <p>Enter your email and the file starts right away. You only need to do this once.</p>
+  <label for="email" class="sr">Email</label>
+  <input id="email" name="fields[email]" type="email" autocomplete="email" placeholder="you@yourchurch.org" required>
+  <p class="err" id="gateErr" aria-live="polite"></p>
+  <div class="row"><button type="submit">Download</button><button type="button" class="plain" id="gateCancel">Cancel</button></div>
+  <small>We'll only write when a new story is ready. Unsubscribe anytime.</small>
+ </form>
+</div>
+
+<footer>
+ <div class="wrap"><span>Lantern Oak. Animated Bible stories, true to the Word.</span><span>Where the lost are found.</span></div>
+</footer>
+
+<script src="library.js"></script>
+<script>
+{
+ // Set these once you have them. Leave CONTACT_EMAIL empty to hide the email button.
+ const CONTACT_EMAIL = "";
+ const INSTAGRAM = "https://www.instagram.com/lantern.oak.stories/";
+
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const L = (window.LIBRARY || []).slice().sort((a,b) => (a.status==="soon") - (b.status==="soon"));
+ const $ = id => document.getElementById(id);
+ const play = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 6l13 8-13 8z" fill="#F3E6CC"/></svg>';
+ // ===== MAILERLITE: paste your form's action address between the quotes =====
+ // In MailerLite: Forms > Embedded forms > your form > Embed > HTML code.
+ // Find the line <form ... action="https://assets.mailerlite.com/jsonp/....../subscribe" and copy that address.
+ // While this is empty, no email is sent or stored anywhere; the download just starts.
+ const MAILERLITE_ACTION = "";
+ const styles = [...new Set(L.map(x => x.style || "2D"))];
+ if (styles.length > 1) {
+  $("fs").hidden = false;
+  $("fs").insertAdjacentHTML("beforeend", styles.map(t => `<option value="${esc(t)}">${t === "2D" ? "2D animation" : t === "3D" ? "3D (earlier look)" : esc(t)}</option>`).join(""));
+  $("fs").value = "2D";
+ }
+ const themes = [...new Set(L.flatMap(x => x.themes || []))].sort();
+ $("fth").insertAdjacentHTML("beforeend", themes.map(t => `<option>${esc(t)}</option>`).join(""));
+ const card = x => {
+  const ready = x.status === "ready";
+  const cover = ready
+   ? `<button class="cover" data-id="${esc(x.id)}" aria-label="Play ${esc(x.title)}"><img src="images/${esc(x.id)}.jpg" alt="" loading="lazy"><span class="pl">${play}</span></button>`
+   : `<div class="cover soon"><span>${esc(x.title)}</span><span>Coming soon</span></div>`;
+  const dl = ready
+   ? `<div class="dls"><a class="main" href="videos/${esc(x.id)}-wide.mp4" download>Widescreen</a><a href="videos/${esc(x.id)}.mp4" download>Vertical</a></div>`
+   : `<div class="soontag">Coming soon</div>`;
+  return `<article class="card">${cover}<div class="body"><h3>${esc(x.title)}</h3><div class="ref">${esc(x.ref)} · ${esc(x.length)}</div><div class="tags">${(x.themes||[]).map(t => `<span>${esc(t)}</span>`).join("")}</div>${dl}</div></article>`;
+ };
+ const draw = () => {
+  const st = $("fs").value, q = $("q").value.trim().toLowerCase(), t = $("ft").value, th = $("fth").value, u = $("fu").value;
+  const rows = L.filter(x => (!st || (x.style || "2D") === st) && (!t || x.testament === t) && (!th || (x.themes||[]).includes(th)) && (!u || (x.uses||[]).includes(u)) &&
+   (!q || [x.title, x.ref, x.book, ...(x.themes||[])].join(" ").toLowerCase().includes(q)));
+  const n = rows.filter(x => x.status === "ready").length, soon = rows.length - n;
+  $("count").textContent = rows.length ? `${n} ${n === 1 ? "story" : "stories"} ready to download` + (soon ? `, ${soon} coming soon` : "") : "No stories match yet. Try another word or clear a filter.";
+  $("lib").innerHTML = rows.map(card).join("");
+ };
+ for (const id of ["q","ft","fth","fu","fs"]) $(id).addEventListener("input", draw);
+ $("lib").addEventListener("click", e => {
+  const b = e.target.closest("button.cover"); if (!b) return;
+  const id = b.dataset.id;
+  b.outerHTML = `<div class="cover"><video controls autoplay playsinline poster="images/${esc(id)}.jpg" src="videos/${esc(id)}.mp4"></video></div>`;
+ });
+ let pending = null;
+ const given = () => { try { return localStorage.getItem("lo_email_given") === "1"; } catch (e) { return false; } };
+ const start = href => { const a = document.createElement("a"); a.href = href; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); };
+ const closeGate = () => { $("gate").hidden = true; $("gateErr").textContent = ""; pending = null; };
+ $("lib").addEventListener("click", e => {
+  const a = e.target.closest(".dls a"); if (!a || given()) return;
+  e.preventDefault(); pending = a.getAttribute("href"); $("gate").hidden = false; $("email").focus();
+ });
+ $("gateCancel").addEventListener("click", closeGate);
+ $("gate").addEventListener("click", e => { if (e.target.id === "gate") closeGate(); });
+ addEventListener("keydown", e => { if (e.key === "Escape" && !$("gate").hidden) closeGate(); });
+ $("gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("gateErr").textContent = "Please enter a full email address."; return; }
+  if (MAILERLITE_ACTION) {
+   const body = new FormData();
+   body.append("fields[email]", email); body.append("ml-submit", "1"); body.append("anticsrf", "true");
+   try {
+    const r = await fetch(MAILERLITE_ACTION, {method:"POST", body});
+    if (!r.ok) throw new Error("status " + r.status);
+   } catch (err) {
+    // Some browsers block reading MailerLite's reply; send again without reading it.
+    try { await fetch(MAILERLITE_ACTION, {method:"POST", body, mode:"no-cors"}); }
+    catch (err2) { $("gateErr").textContent = "That didn't go through. Please try again in a moment."; return; }
+   }
+  }
+  try { localStorage.setItem("lo_email_given", "1"); } catch (err) {}
+  const href = pending; $("gateForm").reset(); closeGate(); if (href) start(href);
+ });
+ addEventListener("claude:export", e => e.detail.setRows("#lib", L.map(x => ({Title:x.title, Reference:x.ref, Themes:(x.themes||[]).join(", "), Status:x.status}))));
+ draw();
+ const tiers = [
+  {name:"Library story",price:"$19",per:"each",text:"A clean, upscaled HD copy of any library story, with no corner mark and a version without subtitles.",meta:"Same day"},
+  {name:"Seasonal set",price:"$99",per:"per set",text:"7 to 10 clean HD stories for Advent, Christmas or Holy Week.",meta:"Same day"},
+  {name:"Library pass",price:"$39",per:"a month",text:"Clean HD copies of every story plus each month's new ones. $390 a year.",meta:"Cancel anytime",feature:1},
+  {name:"Custom story",price:"$150",per:"each",text:"A new 45-second story on the passage you choose, with your series title.",meta:"7 business days"},
+  {name:"Sermon series pack",price:"$480",per:"for 4",text:"Four new stories for a four-week series, one look throughout.",meta:"10 business days"}
+ ];
+ document.getElementById("tiers").innerHTML = tiers.map(t => `
+  <div class="tier${t.feature ? " feature" : ""}">
+   <h3>${esc(t.name)}</h3>
+   <div class="price">${esc(t.price)} <small>${esc(t.per)}</small></div>
+   <p>${esc(t.text)}</p>
+   <div class="meta">${esc(t.meta)}</div>
+  </div>`).join("");
+ const btns = [];
+ if (CONTACT_EMAIL) btns.push(`<a class="btn solid" href="mailto:${esc(CONTACT_EMAIL)}?subject=${encodeURIComponent("Free sample for our church")}">Email for a free sample</a>`);
+ btns.push(`<a class="btn ${CONTACT_EMAIL ? "ghost" : "solid"}" href="${INSTAGRAM}">Message us on Instagram</a>`);
+ document.getElementById("contactBtns").innerHTML = btns.join("");
+ document.getElementById("contactLine").innerHTML = CONTACT_EMAIL
+  ? `Or write to <span class="addr">${esc(CONTACT_EMAIL)}</span>`
+  : "Instagram: @lantern.oak.stories";
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
