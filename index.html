@@ -408,19 +408,22 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  // ----- email: MailerLite -----
  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
  const given = () => { try { return localStorage.getItem("lo_email_given") === "1"; } catch (e) { return false; } };
+ // Answers "ok", "refused" (MailerLite said no to this address) or "blocked" (the visitor's browser or ad blocker stopped it).
  const subscribe = async email => {
-  if (location.protocol === "file:") return true;       // the preview on the PC sends nothing
+  if (location.protocol === "file:") return "ok";       // the preview on the PC sends nothing
   if (MAILERLITE_ACTION) {
    const body = new FormData();
    body.append("fields[email]", email); body.append("ml-submit", "1"); body.append("anticsrf", "true");
-   try { const r = await fetch(MAILERLITE_ACTION, {method:"POST", body}); if (!r.ok) throw new Error("status " + r.status); }
-   catch (err) {
+   try {
+    const r = await fetch(MAILERLITE_ACTION, {method:"POST", body}); if (!r.ok) throw new Error("status " + r.status);
+    const j = await r.json().catch(() => null); if (j && j.success === false) return "refused";
+   } catch (err) {
     // Some browsers block reading MailerLite's reply; send again without reading it.
-    try { await fetch(MAILERLITE_ACTION, {method:"POST", body, mode:"no-cors"}); } catch (err2) { return false; }
+    try { await fetch(MAILERLITE_ACTION, {method:"POST", body, mode:"no-cors"}); } catch (err2) { return "blocked"; }
    }
   }
   try { localStorage.setItem("lo_email_given", "1"); } catch (err) {}
-  return true;
+  return "ok";
  };
  document.addEventListener("submit", async e => {
   const f = e.target; if (!f.classList.contains("join")) return;
@@ -428,8 +431,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   const input = f.querySelector("input"), msg = f.querySelector(".msg"), email = input.value.trim();
   if (!validEmail(email)) { msg.textContent = "Please enter a full email address."; return; }
   msg.textContent = "Sending...";
-  if (await subscribe(email)) { msg.textContent = "Thank you! Check your inbox for a note to confirm your email."; f.reset(); }
-  else msg.textContent = "That didn't go through. Please try again in a moment.";
+  const got = await subscribe(email);
+  if (got === "ok") { msg.textContent = "Thank you! Check your inbox for a note to confirm your email."; f.reset(); }
+  else if (got === "refused") msg.textContent = "That address wasn't accepted. Please check it and try again.";
+  else msg.textContent = "Your browser stopped the signup, usually an ad blocker. Pause it for this page, or write to contact@lanternoakstories.com and we'll add you.";
  });
 
  // ----- download gate: asks for an email once per browser -----
@@ -447,7 +452,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   e.preventDefault();
   const email = $("email").value.trim();
   if (!validEmail(email)) { $("gateErr").textContent = "Please enter a full email address."; return; }
-  if (!(await subscribe(email))) { $("gateErr").textContent = "That didn't go through. Please try again in a moment."; return; }
+  // An ad blocker must never cost a church its download: only a mistyped address stops here.
+  if (await subscribe(email) === "refused") { $("gateErr").textContent = "That address wasn't accepted. Please check it and try again."; return; }
   const href = pending; $("gateForm").reset(); closeGate(); if (href) start(href);
  });
 
