@@ -286,6 +286,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  const INSTAGRAM = "https://www.instagram.com/lantern.oak.stories/";
  // MailerLite form action (Forms > Embedded forms > your form > Embed > HTML: the <form action="..."> address).
  // While empty, no email is sent or stored anywhere; the download just starts.
+ // Signups go to Lantern Oak's own address first (toolkit\lantern\signup_worker.js on Cloudflare), because ad blockers stop MailerLite's.
+ const HELLO = "https://hello.lanternoakstories.com/";
  const MAILERLITE_ACTION = "https://assets.mailerlite.com/jsonp/2878428/forms/207329475540550872/subscribe";
  const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
 
@@ -411,7 +413,15 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  // Answers "ok", "refused" (MailerLite said no to this address) or "blocked" (the visitor's browser or ad blocker stopped it).
  const subscribe = async email => {
   if (location.protocol === "file:") return "ok";       // the preview on the PC sends nothing
-  if (MAILERLITE_ACTION) {
+  let sent = false;
+  if (HELLO) {
+   try {
+    const r = await fetch(HELLO, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email})});
+    const j = await r.json().catch(() => null);
+    if (j && j.ok) sent = true; else if (j && j.why === "address") return "refused";
+   } catch (err) {}                                       // not reachable: try MailerLite directly, as before
+  }
+  if (!sent && MAILERLITE_ACTION) {
    const body = new FormData();
    body.append("fields[email]", email); body.append("ml-submit", "1"); body.append("anticsrf", "true");
    try {
